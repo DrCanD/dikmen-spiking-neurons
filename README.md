@@ -1,0 +1,123 @@
+# Dikmen Spiking Neuron Families
+
+A modular library of **34 spiking neuron models** across **8 families**, designed for neuromorphic edge computing research.
+
+Each family explores a different axis of spike generation:
+
+| Family | Axis | Models | Key Question |
+|--------|------|--------|--------------|
+| **H-LIF** | Threshold mechanism | 11 | *How* to decide to spike? |
+| **MS-IF** | Time-scale / signal component | 7 | *What* to listen to? |
+| **Liquid** | Input-dependent dynamics | 2 | *How fast* to adapt? |
+| **I-LIF** | Information content | 3 | *When* is spiking informative? |
+| **F-LIF** | Memory depth / stochastic process | 3 | *How deep* is temporal memory? |
+| **K-LIF** | Optimal control | 3 | *What action* should the spike trigger? |
+| **W-LIF** | Signal transform | 3 | *Which transform* does the neuron compute? |
+
+All models share a common interface and are compatible with PyTorch autograd via surrogate gradients.
+
+## Installation
+
+```bash
+pip install -e .
+```
+
+## Quick Start
+
+```python
+import torch
+from dikmen_neurons import NeuronRegistry
+
+# List all available models
+print(NeuronRegistry.list_all())
+
+# Instantiate any model by name
+neuron = NeuronRegistry.create("TH-LIF", size=128)
+
+# Standard forward pass
+batch, timesteps, features = 32, 100, 128
+x = torch.randn(batch, timesteps, features)
+spikes, state = neuron(x)  # spikes: [B, T, N], state: dict
+```
+
+## Model Tree
+
+```
+LIF (root)
+├── Baseline: Det-LIF, Stoch-LIF
+├── Core Hazard: BH-LIF, TH-LIF
+│   └── Liquid: L-TH-LIF, L-BH-LIF
+├── Physics: DB-LIF, RT-LIF, Thermal-LIF, Spin-LIF, Piezo-LIF
+├── Architecture: CH-LIF, MoE-LIF, Att-LIF, HyperNet-LIF
+├── MS-IF (ISAC): Dual-τ, Chirp, Phase, CrossInhib, Doppler, STFT, Beam
+├── I-LIF (information): Surprise-LIF, FE-LIF, MI-LIF
+├── F-LIF (fractional): Fα-LIF, Lévy-LIF, Hawkes-LIF
+├── K-LIF (control): PID-LIF, Kalman-LIF, MPC-LIF
+└── W-LIF (transform): Gabor-LIF, Hilbert-LIF, Wavelet-LIF
+```
+
+## Benchmarks
+
+```bash
+# Run all families on a dataset
+python benchmarks/run_benchmark.py --dataset SHD --families all
+
+# Run specific family
+python benchmarks/run_benchmark.py --dataset CWRU --families h_lif k_lif
+
+# Quick smoke test (synthetic data)
+python benchmarks/smoke_test.py
+```
+
+Supported datasets: SHD, SSC, SeqMNIST, CWRU, MIT-BIH, PTB-XL, DIAT-µSAT, RDRD, DIAT-µRadHAR, LTO-Battery.
+
+## Common Interface
+
+Every neuron model implements:
+
+```python
+class BaseNeuron(nn.Module):
+    def __init__(self, size: int, **kwargs): ...
+    def forward(self, x: Tensor, state: dict = None) -> tuple[Tensor, dict]: ...
+    def init_state(self, batch_size: int) -> dict: ...
+    
+    @property
+    def learnable_param_count(self) -> int: ...
+    @property
+    def family(self) -> str: ...
+    @property
+    def description(self) -> str: ...
+```
+
+## Citation
+
+**If you use this software in academic work, you must cite it.**
+
+Click the "Cite this repository" button on GitHub, or use:
+
+```bibtex
+@software{dikmen2026spiking,
+  author = {Dikmen, İsmail Can},
+  title = {Dikmen Spiking Neuron Families: 34 Models for Neuromorphic Edge Computing},
+  year = {2026},
+  institution = {İstinye University},
+  url = {https://github.com/candikmen/dikmen-spiking-neurons},
+  license = {Apache-2.0}
+}
+```
+
+If you use a specific neuron model (e.g., TH-LIF, L-TH-LIF), please also cite the corresponding paper where that model was introduced.
+
+## License
+
+Apache License 2.0. See [LICENSE](LICENSE).
+
+This license includes an explicit patent grant and trademark protection. You are free to use, modify, and distribute this software, provided you retain all copyright, patent, and attribution notices and document any modifications you make.
+
+## Author
+
+**İsmail Can Dikmen** — Assistant Professor, Electrical and Electronics Engineering, İstinye University, Istanbul, Turkey.
+
+- ORCID: [0000-0002-7747-7777](https://orcid.org/0000-0002-7747-7777)
+- Web: [candikmen.com](https://candikmen.com)
+- IEEE Senior Member
