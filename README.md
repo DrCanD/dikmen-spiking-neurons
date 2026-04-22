@@ -119,5 +119,5 @@ This license includes an explicit patent grant and trademark protection. You are
 **İsmail Can Dikmen** — Assistant Professor, Electrical and Electronics Engineering, İstinye University, Istanbul, Turkey.
 
 - ORCID: [0000-0002-7747-7777](https://orcid.org/0000-0002-7747-7777)
-- Web: [candikmen.com](https://candikmen.com)
+- Web: [Google Scholar](https://scholar.google.com/citations?user=c4OrnOQAAAAJ&lan=en)
 - IEEE Senior Member
