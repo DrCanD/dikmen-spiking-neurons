@@ -96,12 +96,12 @@ class BaseNeuron(nn.Module):
 Click the "Cite this repository" button on GitHub, or use:
 
 ```bibtex
-@software{dikmen2026spiking,
+@software{dikmen2026neuronlib,
   author = {Dikmen, İsmail Can},
   title = {Dikmen Spiking Neuron Families: 34 Models for Neuromorphic Edge Computing},
   year = {2026},
   institution = {İstinye University},
-  url = {https://github.com/candikmen/dikmen-spiking-neurons},
+  url = {https://github.com/DrCanD/dikmen-spiking-neurons},
   license = {Apache-2.0}
 }
 ```
