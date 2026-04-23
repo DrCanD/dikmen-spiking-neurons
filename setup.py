@@ -2,10 +2,10 @@ from setuptools import setup, find_packages
 
 setup(
     name="dikmen-spiking-neurons",
-    version="0.1.0",
+    version="1.2.0",
     author="İsmail Can Dikmen",
     author_email="can.dikmen@istinye.edu.tr",
-    description="34 spiking neuron models across 8 families for neuromorphic edge computing",
+    description="39 spiking neuron models across 8 families for neuromorphic edge computing",
     long_description=open("README.md").read(),
     long_description_content_type="text/markdown",
     url="https://github.com/candikmen/dikmen-spiking-neurons",

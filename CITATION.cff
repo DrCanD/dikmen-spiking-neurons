@@ -2,8 +2,8 @@ cff-version: 1.2.0
 message: "If you use this software in academic work, please cite it as below."
 type: software
 title: "Dikmen Spiking Neuron Families"
-version: 0.1.0
-date-released: 2026-04-15
+version: 1.2.0
+date-released: 2026-04-23
 license: Apache-2.0
 url: "https://github.com/candikmen/dikmen-spiking-neurons"
 repository-code: "https://github.com/candikmen/dikmen-spiking-neurons"
@@ -21,15 +21,18 @@ keywords:
   - edge AI
   - battery management
   - ISAC
+  - cardiac signal processing
+  - ECG arrhythmia detection
 abstract: >-
-  A modular PyTorch library of 34 spiking neuron models across 8 families
-  (H-LIF, MS-IF, Liquid, I-LIF, F-LIF, K-LIF, W-LIF) for neuromorphic
+  A modular PyTorch library of 39 spiking neuron models across 8 families
+  (H-LIF, MS-IF, Liquid, I-LIF, F-LIF, K-LIF, W-LIF, C-LIF) for neuromorphic
   edge computing research. Each family explores a different axis of spike
   generation, from hazard-based threshold mechanisms to information-theoretic,
-  fractional-order, control-theoretic, and transform-domain approaches.
+  fractional-order, control-theoretic, transform-domain, and cardiac-biophysical
+  approaches.
 preferred-citation:
   type: software
-  title: "Dikmen Spiking Neuron Families: 34 Models for Neuromorphic Edge Computing"
+  title: "Dikmen Spiking Neuron Families: 39 Models for Neuromorphic Edge Computing"
   authors:
     - family-names: Dikmen
       given-names: "İsmail Can"

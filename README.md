@@ -1,18 +1,19 @@
 # Dikmen Spiking Neuron Families
 
-A modular library of **34 spiking neuron models** across **8 families**, designed for neuromorphic edge computing research.
+A modular library of **39 spiking neuron models** across **8 families**, designed for neuromorphic edge computing research.
 
 Each family explores a different axis of spike generation:
 
 | Family | Axis | Models | Key Question |
 |--------|------|--------|--------------|
-| **H-LIF** | Threshold mechanism | 11 | *How* to decide to spike? |
+| **H-LIF** | Threshold mechanism | 13 | *How* to decide to spike? |
 | **MS-IF** | Time-scale / signal component | 7 | *What* to listen to? |
 | **Liquid** | Input-dependent dynamics | 2 | *How fast* to adapt? |
 | **I-LIF** | Information content | 3 | *When* is spiking informative? |
 | **F-LIF** | Memory depth / stochastic process | 3 | *How deep* is temporal memory? |
 | **K-LIF** | Optimal control | 3 | *What action* should the spike trigger? |
 | **W-LIF** | Signal transform | 3 | *Which transform* does the neuron compute? |
+| **C-LIF** | Cardiac biophysics | 5 | *Which cardiac property* drives the spike? |
 
 All models share a common interface and are compatible with PyTorch autograd via surrogate gradients.
 
@@ -53,7 +54,8 @@ LIF (root)
 ├── I-LIF (information): Surprise-LIF, FE-LIF, MI-LIF
 ├── F-LIF (fractional): Fα-LIF, Lévy-LIF, Hawkes-LIF
 ├── K-LIF (control): PID-LIF, Kalman-LIF, MPC-LIF
-└── W-LIF (transform): Gabor-LIF, Hilbert-LIF, Wavelet-LIF
+├── W-LIF (transform): Gabor-LIF, Hilbert-LIF, Wavelet-LIF
+└── C-LIF (cardiac): RaF-LIF, Refr-LIF, PM-LIF, QRS-LIF, HRV-LIF
 ```
 
 ## Benchmarks
@@ -98,10 +100,11 @@ Click the "Cite this repository" button on GitHub, or use:
 ```bibtex
 @software{dikmen2026neuronlib,
   author = {Dikmen, İsmail Can},
-  title = {Dikmen Spiking Neuron Families: 34 Models for Neuromorphic Edge Computing},
+  title = {Dikmen Spiking Neuron Families: 39 Models for Neuromorphic Edge Computing},
   year = {2026},
   institution = {İstinye University},
   url = {https://github.com/DrCanD/dikmen-spiking-neurons},
+  version = {1.2.0},
   license = {Apache-2.0}
 }
 ```

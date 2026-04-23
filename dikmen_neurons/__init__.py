@@ -1,13 +1,13 @@
 """
 Dikmen Spiking Neuron Families
 ==============================
-34 neuron models across 8 families for neuromorphic edge computing.
+39 neuron models across 8 families for neuromorphic edge computing.
 
 Author: İsmail Can Dikmen
 Affiliation: İstinye University, Istanbul, Turkey
 """
 
-__version__ = "0.1.0"
+__version__ = "1.2.0"
 __author__ = "İsmail Can Dikmen"
 
 from .base import BaseNeuron, spike_hard, spike_stochastic
@@ -20,6 +20,7 @@ from .i_lif import REGISTRY as _ILIF_REG
 from .f_lif import REGISTRY as _FLIF_REG
 from .k_lif import REGISTRY as _KLIF_REG
 from .w_lif import REGISTRY as _WLIF_REG
+from .c_lif import REGISTRY as _CLIF_REG
 
 
 class NeuronRegistry:
@@ -34,6 +35,7 @@ class NeuronRegistry:
     _all.update(_FLIF_REG)
     _all.update(_KLIF_REG)
     _all.update(_WLIF_REG)
+    _all.update(_CLIF_REG)
 
     _families = {
         "h_lif": {**_HLIF_REG, **_HLIF_EXT_REG},
@@ -43,6 +45,7 @@ class NeuronRegistry:
         "f_lif": _FLIF_REG,
         "k_lif": _KLIF_REG,
         "w_lif": _WLIF_REG,
+        "c_lif": _CLIF_REG,
     }
 
     @classmethod
