@@ -4,18 +4,22 @@ A modular library of **39 spiking neuron models** across **8 families**, designe
 
 Each family explores a different axis of spike generation:
 
-| Family | Axis | Models | Key Question |
-|--------|------|--------|--------------|
-| **H-LIF** | Threshold mechanism | 13 | *How* to decide to spike? |
-| **MS-IF** | Time-scale / signal component | 7 | *What* to listen to? |
-| **Liquid** | Input-dependent dynamics | 2 | *How fast* to adapt? |
-| **I-LIF** | Information content | 3 | *When* is spiking informative? |
-| **F-LIF** | Memory depth / stochastic process | 3 | *How deep* is temporal memory? |
-| **K-LIF** | Optimal control | 3 | *What action* should the spike trigger? |
-| **W-LIF** | Signal transform | 3 | *Which transform* does the neuron compute? |
-| **C-LIF** | Cardiac biophysics | 5 | *Which cardiac property* drives the spike? |
+| Family | Axis | Models | Key Question | Biological anchor |
+|--------|------|--------|--------------|-------------------|
+| **H-LIF** | Threshold mechanism | 13 | *How* to decide to spike? | SFA, hazard functions (Benda-Herz 2003) |
+| **MS-IF** | Time-scale / signal component | 7 | *What* to listen to? | Layered auditory AC (Hildebrandt 2009) |
+| **Liquid** | Input-dependent dynamics | 2 | *How fast* to adapt? | Attention-gated delay tuning (Kothari 2018) |
+| **I-LIF** | Information content | 3 | *When* is spiking informative? | Predictive coding, free energy |
+| **F-LIF** | Memory depth / stochastic process | 3 | *How deep* is temporal memory? | Power-law adaptation, Weber-Fechner |
+| **K-LIF** | Optimal control | 3 | *What action* should the spike trigger? | Cerebellar forward models |
+| **W-LIF** | Signal transform | 3 | *Which transform* does the neuron compute? | A1 STRFs (Shamma) |
+| **C-LIF** | Cardiac biophysics | 5 | *Which cardiac property* drives the spike? | SA node pacemaker, HH kinetics |
 
 All models share a common interface and are compatible with PyTorch autograd via surrogate gradients.
+
+## Design principles
+
+The library enforces heterogeneity along three axes that biological nervous systems span by 3+ orders of magnitude: membrane time constants (100 μs to 400 ms, covering barn owl ITD detection to human speech integration), adaptation time constants (layered 18-150 ms cutoffs; Hildebrandt, Benda, Hennig 2009), and threshold mechanisms (deterministic, stochastic, state-dependent, hazard-driven). Each family addresses one axis; models within a family are not redundant. Mixing families in heterogeneous populations with per-neuron τ_m and τ_adapt sampled log-uniformly across 3 decades reliably outperforms uniform initialization (Perez-Nieves et al. 2021, Nat Commun 12:5791).
 
 ## Installation
 
@@ -110,6 +114,10 @@ Click the "Cite this repository" button on GitHub, or use:
 ```
 
 If you use a specific neuron model (e.g., TH-LIF, L-TH-LIF), please also cite the corresponding paper where that model was introduced.
+
+## Further reading
+
+For the biological motivation behind family-level design choices, see forthcoming: Dikmen (2026) "Does Nature Know Fourier?" and Dikmen (2026) "TH-LIF: A Tunneling-Hazard Spiking Neuron" (ICCSDFAI).
 
 ## License
 
