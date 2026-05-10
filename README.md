@@ -110,6 +110,7 @@ Click the "Cite this repository" button on GitHub, or use:
   institution = {İstinye University},
   url = {https://github.com/DrCanD/dikmen-spiking-neurons},
   version = {1.2.0},
+  doi     = {https://doi.org/10.5281/zenodo.20110833},
   license = {Apache-2.0}
 }
 ```
