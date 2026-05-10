@@ -1,6 +1,7 @@
 # Dikmen Spiking Neuron Families
 
-A modular library of **39 spiking neuron models** across **8 families**, designed for neuromorphic edge computing research.
+A modular library of **39 spiking neuron models** across **8 families**, designed for neuromorphic edge computing research. [![DOI](https://zenodo.org/badge/1216827487.svg)](https://doi.org/10.5281/zenodo.20110833)
+
 
 Each family explores a different axis of spike generation:
 
