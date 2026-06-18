@@ -119,7 +119,10 @@ If you use a specific neuron model (e.g., TH-LIF, L-TH-LIF), please also cite th
 
 ## Further reading
 
-For the biological motivation behind family-level design choices, see forthcoming: Dikmen (2026) "Does Nature Know Fourier?" and Dikmen (2026) "TH-LIF: A Tunneling-Hazard Spiking Neuron" (ICCSDFAI).
+The models, coding, training methods, and mathematical foundations behind these neuron families are developed in two companion preprints:
+
+- **"Spiking Neural Networks: A Tutorial on Models, Coding, and Training,"** Preprints.org, 2026. [doi:10.20944/preprints202605.0827.v1](https://doi.org/10.20944/preprints202605.0827.v1)
+- **"Spiking Neural Networks: Mathematical Foundations,"** Preprints.org, 2026. [doi:10.20944/preprints202605.1130.v1](https://doi.org/10.20944/preprints202605.1130.v1)
 
 ## License
 
