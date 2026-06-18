@@ -20,7 +20,7 @@ All models share a common interface and are compatible with PyTorch autograd via
 
 ## Design principles
 
-The library enforces heterogeneity along three axes that biological nervous systems span by 3+ orders of magnitude: membrane time constants (100 μs to 400 ms, covering barn owl ITD detection to human speech integration), adaptation time constants (layered 18-150 ms cutoffs; Hildebrandt, Benda, Hennig 2009), and threshold mechanisms (deterministic, stochastic, state-dependent, hazard-driven). Each family addresses one axis; models within a family are not redundant. Mixing families in heterogeneous populations with per-neuron τ_m and τ_adapt sampled log-uniformly across 3 decades reliably outperforms uniform initialization (Perez-Nieves et al. 2021, Nat Commun 12:5791).
+The library enforces heterogeneity along three axes that biological nervous systems span by 3+ orders of magnitude: membrane time constants (100 μs to 400 ms, covering barn owl ITD detection to human speech integration), adaptation time constants (layered 18-150 ms cutoffs; Hildebrandt, Benda, Hennig 2009), and threshold mechanisms (deterministic, stochastic, state-dependent, hazard-driven). Each family addresses one axis; models within a family are not redundant. Sampling per-neuron membrane and adaptation time constants log-uniformly across these decades, instead of fixing a single value, is the heterogeneity that improves accuracy and robustness on temporal tasks (Perez-Nieves et al. 2021, Nat Commun 12:5791). Whether mixing several neuron *types* in one population helps beyond matching a single well-suited type is a separate, capacity-dependent question.
 
 ## Installation
 
@@ -80,14 +80,15 @@ Supported datasets: SHD, SSC, SeqMNIST, CWRU, MIT-BIH, PTB-XL, DIAT-µSAT, RDRD,
 
 ## Common Interface
 
-Every neuron model implements:
+Every neuron model implements `single_step`; the temporal loop, state init, and metadata are inherited from `BaseNeuron`:
 
 ```python
 class BaseNeuron(nn.Module):
-    def __init__(self, size: int, **kwargs): ...
+    def __init__(self, size: int, beta: float = 0.95, threshold: float = 1.0): ...
+    def single_step(self, x_t, state) -> tuple[Tensor, dict]: ...   # implemented by each model
     def forward(self, x: Tensor, state: dict = None) -> tuple[Tensor, dict]: ...
-    def init_state(self, batch_size: int) -> dict: ...
-    
+    def init_state(self, batch_size: int, device=None) -> dict: ...
+
     @property
     def learnable_param_count(self) -> int: ...
     @property
@@ -104,14 +105,14 @@ Click the "Cite this repository" button on GitHub, or use:
 
 ```bibtex
 @software{dikmen2026neuronlib,
-  author = {Dikmen, İsmail Can},
-  title = {Dikmen Spiking Neuron Families: 39 Models for Neuromorphic Edge Computing},
-  year = {2026},
-  institution = {İstinye University},
-  url = {https://github.com/DrCanD/dikmen-spiking-neurons},
-  version = {1.2.0},
-  doi     = {https://doi.org/10.5281/zenodo.20110833},
-  license = {Apache-2.0}
+  author    = {Dikmen, İsmail Can},
+  title     = {Dikmen Spiking Neuron Families: 39 Models for Neuromorphic Edge Computing},
+  year      = {2026},
+  publisher = {İstinye University},
+  url       = {https://github.com/DrCanD/dikmen-spiking-neurons},
+  version   = {1.2.0},
+  doi       = {10.5281/zenodo.20110833},
+  license   = {Apache-2.0}
 }
 ```
 
@@ -128,7 +129,7 @@ The models, coding, training methods, and mathematical foundations behind these 
 
 Apache License 2.0. See [LICENSE](LICENSE).
 
-This license includes an explicit patent grant and trademark protection. You are free to use, modify, and distribute this software, provided you retain all copyright, patent, and attribution notices and document any modifications you make.
+This license includes an explicit patent grant. Note that Section 6 does not grant trademark rights; the project name and marks are reserved. You are free to use, modify, and distribute this software, provided you retain all copyright, patent, and attribution notices and document any modifications you make.
 
 ## Author
 
