@@ -7,7 +7,7 @@ Author: İsmail Can Dikmen
 Affiliation: İstinye University, Istanbul, Turkey
 """
 
-__version__ = "1.2.0"
+__version__ = "1.3.0"
 __author__ = "İsmail Can Dikmen"
 
 from .base import BaseNeuron, spike_hard, spike_stochastic

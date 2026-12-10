@@ -2,11 +2,11 @@ cff-version: 1.2.0
 message: "If you use this software in academic work, please cite it as below."
 type: software
 title: "Dikmen Spiking Neuron Families"
-version: 1.2.0
-date-released: "2026-04-23"
+version: 1.3.0
+date-released: "2026-12-11"
 license: Apache-2.0
-url: "https://github.com/candikmen/dikmen-spiking-neurons"
-repository-code: "https://github.com/candikmen/dikmen-spiking-neurons"
+url: "https://github.com/DrCanD/dikmen-spiking-neurons"
+repository-code: "https://github.com/DrCanD/dikmen-spiking-neurons"
 authors:
   - family-names: Dikmen
     given-names: "İsmail Can"
@@ -29,7 +29,9 @@ abstract: >-
   edge computing research. Each family explores a different axis of spike
   generation, from hazard-based threshold mechanisms to information-theoretic,
   fractional-order, control-theoretic, transform-domain, and cardiac-biophysical
-  approaches.
+  approaches. Version 1.3.0 includes Arty A7-35T power and energy-per-update
+  measurements for 39 models. Software is licensed under Apache-2.0. The
+  measurement CSV and Excel data are licensed under CC BY 4.0.
 references:
   - type: unpublished
     status: in-preparation
@@ -49,4 +51,5 @@ preferred-citation:
       given-names: "İsmail Can"
       orcid: "https://orcid.org/0000-0002-7747-7777"
   year: 2026
-  url: "https://github.com/candikmen/dikmen-spiking-neurons"
+  version: 1.3.0
+  url: "https://github.com/DrCanD/dikmen-spiking-neurons"

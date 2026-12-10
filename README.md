@@ -122,7 +122,7 @@ Click the "Cite this repository" button on GitHub, or use:
   year      = {2026},
   publisher = {İstinye University},
   url       = {https://github.com/DrCanD/dikmen-spiking-neurons},
-  version   = {1.2.0},
+  version   = {1.3.0},
   doi       = {10.5281/zenodo.20110833},
   license   = {Apache-2.0}
 }
