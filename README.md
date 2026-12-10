@@ -88,7 +88,7 @@ Power and energy-per-update measurements for the 39 neuron models are available 
 | [Excel workbook](measurements/energy-per-update/Arty_A7_39_neuron_energy_measurements.xlsx) | Measurement table in spreadsheet form |
 | [Measurement README](measurements/energy-per-update/README.md) | Method, column definitions, calculation, and limitations |
 
-The energy cells in 16 rows are empty because the measured power difference did not resolve a positive energy cost. The core and board input readings must not be added because the board input also supplies the core.
+The energy cells in 16 rows are empty because the measured power difference did not resolve a positive energy cost. The core and board input readings must not be added because the board input also supplies the core. The measurement CSV and Excel data are available under [CC BY 4.0](measurements/energy-per-update/LICENSE). The software remains under Apache-2.0.
 
 ## Common Interface
 

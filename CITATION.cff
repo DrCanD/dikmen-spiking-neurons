@@ -3,7 +3,7 @@ message: "If you use this software in academic work, please cite it as below."
 type: software
 title: "Dikmen Spiking Neuron Families"
 version: 1.2.0
-date-released: 2026-04-23
+date-released: "2026-04-23"
 license: Apache-2.0
 url: "https://github.com/candikmen/dikmen-spiking-neurons"
 repository-code: "https://github.com/candikmen/dikmen-spiking-neurons"
@@ -30,6 +30,17 @@ abstract: >-
   generation, from hazard-based threshold mechanisms to information-theoretic,
   fractional-order, control-theoretic, transform-domain, and cardiac-biophysical
   approaches.
+references:
+  - type: unpublished
+    status: in-preparation
+    title: "Power and Energy per Update for 39 Spiking Neuron Models on an FPGA"
+    authors:
+      - family-names: Avcı
+        given-names: Beyza
+      - family-names: Dikmen
+        given-names: "İsmail Can"
+        orcid: "https://orcid.org/0000-0002-7747-7777"
+    scope: "Accompanying paper for the Arty A7 measurement dataset."
 preferred-citation:
   type: software
   title: "Dikmen Spiking Neuron Families: 39 Models for Neuromorphic Edge Computing"

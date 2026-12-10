@@ -3,6 +3,15 @@
 All notable changes to the `dikmen-spiking-neurons` library are listed here.
 The format follows Keep a Changelog; the project follows semantic versioning.
 
+## [Unreleased]
+
+### Added
+- Arty A7-35T power and energy-per-update measurements for 39 neuron models, with CSV, Excel, and measurement documentation.
+- Citation metadata for the accompanying paper in preparation.
+
+### Changed
+- License the measurement CSV and Excel data under CC BY 4.0. The software remains under Apache-2.0.
+
 ## [1.2.0] — 2026-04-23
 
 ### Added

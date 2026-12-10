@@ -38,3 +38,7 @@ In 16 rows the empty reference drew more power than the working design. All of t
 
 - Thermal-LIF was built with Vivado 2025.2 and the other 38 designs with Vivado 2026.1.
 - The inputs were synthetic, so the values do not give the energy of a classification task.
+
+## Data license
+
+The measurement data in the CSV and Excel files are licensed under [Creative Commons Attribution 4.0 International](LICENSE). Please credit Beyza Avcı and İsmail Can Dikmen when sharing or adapting the data, and indicate any changes. The software in this repository remains under the [Apache License 2.0](../../LICENSE).
