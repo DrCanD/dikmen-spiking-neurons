@@ -2,9 +2,9 @@
 
 These measurements accompany the paper "Power and Energy per Update for 39 Spiking Neuron Models on an FPGA" by B. Avcı and İ. C. Dikmen.
 
-## File
+## Files
 
-`arty_a7_estimates.csv` has one row for each design, group size and supply, 312 rows in total.
+[arty_a7_estimates.csv](arty_a7_estimates.csv) has one row for each design, group size and supply, 312 rows in total. The same table is also available as an [Excel workbook](Arty_A7_39_neuron_energy_measurements.xlsx).
 
 The 39 designs were implemented on the Artix-7 FPGA of the Arty A7-35T board at a clock frequency of 50 MHz, for groups of 1, 8, 32 and 64 neurons. A fifth build of each design contained the measurement circuit with no neurons and gave the empty reference. Power was measured in two sweeps taken in opposite orders. Every power and energy value in the file is the mean of the two sweeps.
 

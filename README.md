@@ -78,6 +78,18 @@ python benchmarks/smoke_test.py
 
 Supported datasets: SHD, SSC, SeqMNIST, CWRU, MIT-BIH, PTB-XL, DIAT-µSAT, RDRD, DIAT-µRadHAR, LTO-Battery.
 
+## FPGA energy measurements
+
+Power and energy-per-update measurements for the 39 neuron models are available for the Arty A7-35T FPGA. The dataset contains 312 rows covering groups of 1, 8, 32, and 64 neurons on the core supply and the 5 V board input. Values are averages of two sweeps using synthetic inputs at a 50 MHz clock.
+
+| Resource | Description |
+|---|---|
+| [CSV data](measurements/energy-per-update/arty_a7_estimates.csv) | Machine-readable measurement table |
+| [Excel workbook](measurements/energy-per-update/Arty_A7_39_neuron_energy_measurements.xlsx) | Measurement table in spreadsheet form |
+| [Measurement README](measurements/energy-per-update/README.md) | Method, column definitions, calculation, and limitations |
+
+The energy cells in 16 rows are empty because the measured power difference did not resolve a positive energy cost. The core and board input readings must not be added because the board input also supplies the core.
+
 ## Common Interface
 
 Every neuron model implements `single_step`; the temporal loop, state init, and metadata are inherited from `BaseNeuron`:
